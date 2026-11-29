@@ -44,16 +44,17 @@ The plugin is automatically included with the GitHub Action. No separate install
 Once installed, the plugin is discovered automatically from `node_modules` (or list it explicitly in the `plugins` array of your `versu.config.js`):
 
 ```typescript
-import { VersuRunner } from '@versu/core';
+import { Versu } from '@versu/core';
 
-const runner = new VersuRunner({
-  repoRoot: '/path/to/repository',
+const versu = new Versu({ repoRoot: '/path/to/repository' });
+
+const result = await versu.release({
   adapter: 'gradle', // Optional - auto-detected
-  // ...other options as needed
+  // ...other options as needed; all are optional
 });
-
-const result = await runner.run();
 ```
+
+To run your own steps between writing the new versions and committing them (code generation, builds, tests), use `versu.prepare()` and then `prepared.finalize()`. See [Two-Stage Release](https://versuhq.github.io/guide/advanced/two-stage-release).
 
 ### With @versu/cli
 
@@ -71,7 +72,7 @@ versu run --adapter gradle
   run: npm install -g @versu/plugin-gradle
 
 - name: Version modules
-  uses: versuhq/versu@v3
+  uses: versuhq/versu@v4
   with:
     adapter: gradle
 ```
@@ -167,8 +168,7 @@ The Gradle plugin respects all Versu configuration options. See the [configurati
 When using the `appendSnapshot` option, the plugin adds `-SNAPSHOT` suffix to all versions:
 
 ```typescript
-const runner = new VersuRunner({
-  repoRoot: '/path/to/repository',
+await new Versu({ repoRoot: '/path/to/repository' }).release({
   adapter: 'gradle',
   appendSnapshot: true, // Generates versions like 1.2.3-SNAPSHOT
   // ...other options as needed
