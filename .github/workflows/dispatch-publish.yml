@@ -8,7 +8,12 @@ jobs:
     name: Publish
     runs-on: ubuntu-latest
 
+    # npm trusted publishing: npm exchanges GitHub's OIDC token for a
+    # short-lived publish credential, so no NPM_TOKEN secret is needed.
+    # The package needs a trusted publisher on npmjs.com for this
+    # repository and this workflow file (dispatch-publish.yml).
     permissions:
+      id-token: write
       contents: read
 
     steps:
@@ -31,12 +36,8 @@ jobs:
       - name: Test all packages
         run: npm test
 
-      - name: Configure npm auth
-        run: |
-          npm config set //registry.npmjs.org/:_authToken=${NPM_TOKEN}
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-
+      # Requires npm 11.5.1 or newer (Node 24 ships it). Trusted publishing
+      # also attaches provenance automatically.
       - name: Publish
         run: |
           npm publish --access public
