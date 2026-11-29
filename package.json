@@ -45,18 +45,18 @@
     "fast-glob": "^3.3.3"
   },
   "peerDependencies": {
-    "@versu/core": "^3.2.0"
+    "@versu/core": "^4.0.1"
   },
   "devDependencies": {
-    "@versu/core": "^3.2.0",
     "@eslint/js": "^10.0.1",
     "@types/node": "^24.13.2",
     "@types/semver": "^7.7.1",
+    "@versu/core": "^4.0.1",
     "@vitest/coverage-v8": "^4.1.9",
-    "shx": "^0.4.0",
     "eslint": "^10.5.0",
     "globals": "^17.6.0",
     "prettier": "^3.8.4",
+    "shx": "^0.4.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.61.1",
     "vitest": "^4.1.9"
