@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Next Version Placeholder -->
 
+## [3.0.1](https://github.com/versuhq/plugin-gradle/compare/v3.0.0...v3.0.1) - 2026-11-29
+
+### 🎨 Styling
+
+- Fix new lines and comments ([f9f127f](https://github.com/versuhq/plugin-gradle/commit/f9f127fd1d04de97afef31428289ce5f4a2b6fe0))
+
+### 🔁 CI
+
+- Build and test the release before committing and tagging ([35b2a10](https://github.com/versuhq/plugin-gradle/commit/35b2a10556d8fe0acf7ea16c193c64baf2977a1f))
+- Skip finalize on dry runs ([67f2eb5](https://github.com/versuhq/plugin-gradle/commit/67f2eb5eea7ff3bf3909f988e42400ea0ae4778f))
+
 ## [3.0.0](https://github.com/versuhq/plugin-gradle/compare/v2.0.5...v3.0.0) - 2026-11-29
 
 ### ✨ Features
