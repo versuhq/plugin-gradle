@@ -72,7 +72,7 @@ versu run --adapter gradle
   run: npm install -g @versu/plugin-gradle
 
 - name: Version modules
-  uses: versuhq/versu@v4
+  uses: versuhq/versu@v5
   with:
     adapter: gradle
 ```
