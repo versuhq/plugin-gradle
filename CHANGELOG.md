@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Next Version Placeholder -->
 
+## [5.0.0](https://github.com/versuhq/plugin-gradle/compare/v4.0.1...v5.0.0) - 2026-12-02
+
+### ✨ Features
+
+* Require @versu/core 6 ([7ccf00a](https://github.com/versuhq/plugin-gradle/commit/7ccf00a455048cf214b80f507c1e172b684428a8))
+
+### 🔁 CI
+
+* Release with versuhq/versu@v6 ([22f1d9d](https://github.com/versuhq/plugin-gradle/commit/22f1d9d4a5f6b11c7334b33555ad6fa2a74e9ace))
+
 ## [4.0.1](https://github.com/versuhq/plugin-gradle/compare/v4.0.0...v4.0.1) - 2026-11-30
 
 ### 🤖 Build

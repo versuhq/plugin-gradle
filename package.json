@@ -1,6 +1,6 @@
 {
   "name": "@versu/plugin-gradle",
-  "version": "4.0.1",
+  "version": "5.0.0",
   "description": "Versu Gradle Plugin",
   "type": "module",
   "main": "dist/index.js",
