@@ -84,7 +84,7 @@ The Gradle adapter expects a specific project structure:
 ### Required Files
 
 - `settings.gradle` or `settings.gradle.kts` - Defines multi-module structure
-- `gradle.properties` (root) - Contains all module versions
+- `gradle.properties` (root) - Contains all module versions. If it's missing, the adapter creates an empty one and versions no module until you add a version property to it.
 
 ### Version Management
 

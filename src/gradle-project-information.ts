@@ -15,6 +15,7 @@ import {
   type ProjectInformation,
   type RawProjectInformation,
 } from "@versu/core";
+import { GRADLE_PROPERTIES_FILE } from "./constants.js";
 
 type Mutable<T> = {
   -readonly [P in keyof T]: T[P];
@@ -243,6 +244,8 @@ type GradleProjectInformation = {
 
 /**
  * Reads gradle.properties to extract module versions and augment raw project information.
+ * Creates an empty gradle.properties when the project has none, so its modules are
+ * still discovered, without declared versions.
  * @param projectRoot - Absolute path to the Gradle project root directory
  * @param projectInformation - Gradle project information without versions
  * @returns Promise resolving to augmented RawProjectInformation with versions
@@ -251,22 +254,30 @@ async function getInformationWithVersions(
   projectRoot: string,
   projectInformation: GradleProjectInformation,
 ): Promise<RawProjectInformation> {
-  const gradlePropertiesFile = join(projectRoot, "gradle.properties");
-  const gradlePropertiesExists = await exists(gradlePropertiesFile);
+  const gradlePropertiesFile = join(projectRoot, GRADLE_PROPERTIES_FILE);
+  let moduleVersions: Map<string, string>;
+
+  if (await exists(gradlePropertiesFile)) {
+    moduleVersions = await parseProperties(gradlePropertiesFile);
+  } else {
+    logger.warning(
+      `${GRADLE_PROPERTIES_FILE} not found, creating an empty one. ` +
+        "Add a version property to it, such as version=0.1.0, to version a module.",
+      { gradlePropertiesFile },
+    );
+    await fs.writeFile(gradlePropertiesFile, "", "utf-8");
+    moduleVersions = new Map();
+  }
+
   const result: Mutable<RawProjectInformation> = {};
-
-  if (gradlePropertiesExists) {
-    const moduleVersions = await parseProperties(gradlePropertiesFile);
-
-    for (const [moduleId, module] of Object.entries(projectInformation)) {
-      const version = moduleVersions.get(module.versionProperty);
-      const resultVersion = version ? version : undefined;
-      result[moduleId] = {
-        ...module,
-        version: resultVersion,
-        declaredVersion: resultVersion !== undefined,
-      };
-    }
+  for (const [moduleId, module] of Object.entries(projectInformation)) {
+    const version = moduleVersions.get(module.versionProperty);
+    const resultVersion = version ? version : undefined;
+    result[moduleId] = {
+      ...module,
+      version: resultVersion,
+      declaredVersion: resultVersion !== undefined,
+    };
   }
 
   return result;
