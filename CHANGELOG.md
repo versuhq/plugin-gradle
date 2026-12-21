@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Next Version Placeholder -->
 
+## [5.0.1](https://github.com/versuhq/plugin-gradle/compare/v5.0.0...v5.0.1) - 2026-12-21
+
+### 🔁 CI
+
+* Dispatch publishing with the default token ([4945378](https://github.com/versuhq/plugin-gradle/commit/49453789eef4d1aed33676d21354451097381f45))
+
 ## [5.0.0](https://github.com/versuhq/plugin-gradle/compare/v4.0.1...v5.0.0) - 2026-12-02
 
 ### ✨ Features
